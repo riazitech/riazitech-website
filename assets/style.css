@@ -36,6 +36,15 @@ h1{font-size:clamp(1.9rem,6vw,3.2rem)}h2{font-size:clamp(1.4rem,4vw,2rem)}
 .goldline{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);width:0;margin:.4rem auto 1rem}
 .in .goldline,.goldline.in{width:min(220px,60%);transition:width .4s ease}
 section.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.6rem;margin:1.4rem 0}
+/* founder hero (home) + founder line (about) */
+.founder-row{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.founder-photo{width:min(230px,62vw);aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
+.founder-text{flex:1;min-width:240px}
+.founder-name{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.04em;line-height:1.15;font-size:clamp(2.2rem,6vw,3.4rem);margin:.2rem 0 .3rem}
+.founder-title{font-size:clamp(1.15rem,3vw,1.45rem);color:var(--gold2);font-weight:600;margin:.1rem 0 .8rem}
+.founder-mission{font-size:1.08rem;margin:0}
+.founder-bestie{width:min(150px,38vw);aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
+.founder-line{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.04em;line-height:1.25;font-size:clamp(1.4rem,4vw,2rem);margin:.2rem 0 1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
 .poster{display:block;text-decoration:none;color:var(--txt);background:#0a101f;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .poster img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
