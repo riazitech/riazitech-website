@@ -102,12 +102,45 @@
   document.querySelectorAll('video').forEach(function(v){
     if(v.muted) return;
     v.addEventListener('play', function(){ videoHold = true; if(started) fadeTo(0, function(){ piano.pause(); }); greet.pause(); });
-    var release = function(){ videoHold = false; if(wantSound && started){ piano.play().catch(function(){}); fadeTo(FULL); } };
+    var release = function(){
+      // If another film with sound is playing (this one was stopped by the
+      // one-sound-at-a-time rule below), the piano stays down.
+      var other = Array.prototype.some.call(document.querySelectorAll('video'), function(o){ return o !== v && !o.muted && !o.paused; });
+      if(other){ videoHold = true; return; }
+      videoHold = false; if(wantSound && started){ piano.play().catch(function(){}); fadeTo(FULL); }
+    };
     v.addEventListener('pause', release);
     v.addEventListener('ended', release);
   });
   setInterval(function(){ if(!piano.paused) sessionStorage.setItem('rt-piano-t', String(piano.currentTime)); }, 4000);
   window.addEventListener('pagehide', function(){ sessionStorage.setItem('rt-piano-t', String(piano.currentTime)); });
+})();
+
+// One sound at a time (founder's order, Jan 1, 2027): when a visitor starts
+// one film, every other film on the page stops by itself, so sounds never
+// mix. 'play' and 'volumechange' do not bubble, so listen in the capture
+// phase — this also covers any media element added to a page later. Muted
+// media (the silent hero background film on the home page) makes no sound,
+// so it is left exactly as it was: it neither stops others nor is stopped.
+// The piano and Bestie's greeting are not page elements; the block above
+// already steps them aside whenever a film plays.
+(function(){
+  function stopOthers(started){
+    document.querySelectorAll('video, audio').forEach(function(m){
+      if(m !== started && !m.muted && !m.paused){ m.pause(); }
+    });
+  }
+  document.addEventListener('play', function(e){
+    var t = e.target;
+    if(!t || (t.tagName !== 'VIDEO' && t.tagName !== 'AUDIO') || t.muted) return;
+    stopOthers(t);
+  }, true);
+  // Unmuting a film that is already playing is also a sound starting.
+  document.addEventListener('volumechange', function(e){
+    var t = e.target;
+    if(!t || (t.tagName !== 'VIDEO' && t.tagName !== 'AUDIO') || t.muted || t.paused) return;
+    stopOthers(t);
+  }, true);
 })();
 
 // Big play button over the Bestie film (Dec 28): the picture must say "video".
