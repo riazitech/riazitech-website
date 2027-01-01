@@ -67,3 +67,9 @@ label{font-weight:600}
 .bestie-film{width:100%;border-radius:14px;background:#000;display:block}
 .soundbtn{position:fixed;right:14px;bottom:14px;z-index:50;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#191104;font-weight:700;border:0;border-radius:999px;padding:.6rem 1.1rem;font-size:.95rem;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .soundbtn.off{background:#0d1424;color:var(--mut);border:1px solid var(--line)}
+
+/* --- Dec 31 nav fix: big books door + lost-visitor shelf links --- */
+.btn.big{font-size:1.3rem;padding:1.05rem 2.4rem}
+.lostline{text-align:center;font-size:1.15rem;margin:.6rem auto 1rem;max-width:840px}
+.lostline a{display:inline-block;margin:.35rem;padding:.65rem 1.15rem;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-weight:700;background:#0a101f}
+.lostline a:hover{background:var(--gold);color:#191104}
